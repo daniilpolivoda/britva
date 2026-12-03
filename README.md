@@ -1,2 +1,26 @@
-# britva
-Britva Minecraft 1.21.4 client and auto-updater
+# Britva — Minecraft 1.21.4
+
+Восстановленный клиент Britva для Minecraft 1.21.4.
+
+## Скачать
+
+Последняя сборка: [Releases](https://github.com/daniilpolivoda/britva/releases/latest)
+
+В релизе лежат:
+
+- `britva-restored-1.21.4-restored.jar` — клиент;
+- `update.json` — манифест для автообновления.
+
+## Автообновление
+
+Лаунчер перед запуском читает `update.json` из последнего релиза. Если версия новее, он скачивает jar с показом процентов, проверяет SHA-256 и подменяет файл в `lib`. Если GitHub недоступен, запускается уже установленная версия.
+
+## Публикация обновления
+
+В папке проекта:
+
+```powershell
+.\publish-update.ps1
+```
+
+Скрипт собирает клиент, создаёт релиз `v<версия>`, загружает jar и `update.json` и обновляет локальную папку лаунчера. Версия по умолчанию — `yyyy.MM.dd.N`.
